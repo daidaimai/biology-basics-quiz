@@ -1,0 +1,12 @@
+name = "biology-basics-quiz"
+compatibility_date = "2025-01-15"
+pages_build_output_dir = "public"
+
+# D1 バインディング。
+# database_id は `wrangler d1 create biology-basics-quiz-db` の出力で置き換えること。
+# ローカル開発（wrangler pages dev / d1 execute --local）ではこの値のままでも動作する。
+[[d1_databases]]
+binding = "DB"
+database_name = "biology-basics-quiz-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

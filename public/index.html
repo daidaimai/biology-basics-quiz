@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生物基礎 問題集</title>
+<meta name="description" content="高校生物基礎のチェックテスト。4単元×5ステージ、全100問。">
+<meta name="theme-color" content="#C8E1EF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <img src="icon-192.png" alt="" class="header-icon" width="40" height="40">
+    <div class="header-titles">
+      <h1>生物基礎 問題集</h1>
+      <p class="header-sub">4単元 × 5ステージ ＝ 全100問</p>
+    </div>
+    <div class="level-box" id="level-box" aria-label="現在のレベル">
+      <div class="level-main"><span class="lv-label">Lv</span><span id="lv-num">1</span></div>
+      <div class="level-title" id="lv-title">かけだし研究員</div>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+      <div class="xp-text" id="xp-text">0 XP</div>
+    </div>
+  </div>
+  <div class="sync-status" id="sync-status" role="status"></div>
+</header>
+
+<main>
+  <!-- ホーム: 単元・ステージ選択 -->
+  <section id="view-home">
+    <div id="units"></div>
+
+    <details class="panel transfer-panel">
+      <summary>端末の引き継ぎ・設定</summary>
+      <div class="panel-body">
+        <h2>この端末の引き継ぎコード</h2>
+        <p>別の端末で続きから解くときに使います。コードは秘密のメモとして扱ってください（他人に知られると、その人もあなたの進み具合を開けます）。</p>
+        <p class="transfer-code" id="my-code">（読み込み中）</p>
+        <div class="btn-row">
+          <button type="button" id="btn-copy-code" class="btn btn-sub">コードをコピー</button>
+          <button type="button" id="btn-regen-code" class="btn btn-sub">コードを再発行する</button>
+        </div>
+        <h2>別の端末のコードで引き継ぐ</h2>
+        <label class="code-label" for="input-code">引き継ぎコード</label>
+        <input id="input-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+        <div class="btn-row">
+          <button type="button" id="btn-transfer" class="btn btn-main">このコードで引き継ぐ</button>
+        </div>
+        <p class="note" id="transfer-msg" role="status"></p>
+        <h2>進み具合のリセット</h2>
+        <div class="btn-row">
+          <button type="button" id="btn-reset" class="btn btn-danger">進み具合を全部消す</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- クイズ -->
+  <section id="view-quiz" hidden>
+    <div class="quiz-head">
+      <button type="button" id="btn-quit" class="btn btn-sub">← やめる</button>
+      <div class="quiz-meta">
+        <span id="quiz-stage-name"></span>
+        <span id="quiz-progress"></span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+    <h2 class="question" id="question-text"></h2>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback" hidden>
+      <p class="feedback-result" id="feedback-result"></p>
+      <p class="feedback-exp" id="feedback-exp"></p>
+      <button type="button" id="btn-next" class="btn btn-main">次の問題へ</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="view-result" hidden>
+    <div class="result-card">
+      <p class="result-score"><span id="result-score-num">0</span><span class="result-score-den"> / 5</span></p>
+      <p class="result-msg" id="result-msg"></p>
+      <p class="result-xp" id="result-xp"></p>
+      <div class="review" id="review"></div>
+      <div class="btn-row center">
+        <button type="button" id="btn-retry" class="btn btn-sub">もう一度</button>
+        <button type="button" id="btn-home" class="btn btn-main">ステージ一覧へ</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>生物基礎チェックテスト ／ 進み具合は自動で保存されます</p>
+</footer>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
