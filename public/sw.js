@@ -1,6 +1,6 @@
 // Service Worker: アプリ本体と問題データをキャッシュし、オフラインでも解けるようにする。
 // /api/ へのリクエストはキャッシュしない（進捗の保存・同期はネットワーク必須）。
-const CACHE_NAME = "bbq-v1";
+const CACHE_NAME = "bbq-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -8,9 +8,7 @@ const APP_SHELL = [
   "./app.js",
   "./questions.js",
   "./manifest.webmanifest",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-512-maskable.png",
+  "./icon.svg",
 ];
 
 self.addEventListener("install", (event) => {
