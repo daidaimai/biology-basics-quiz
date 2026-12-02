@@ -1,10 +1,15 @@
 name = "biology-basics-quiz"
+main = "worker/_worker.js"
 compatibility_date = "2025-01-15"
-pages_build_output_dir = "public"
 
-# D1 バインディング。
-# database_id は `wrangler d1 create biology-basics-quiz-db` の出力で置き換えること。
-# ローカル開発（wrangler pages dev / d1 execute --local）ではこの値のままでも動作する。
+# 静的アセット（public/）を ASSETS バインディングで配信する。
+# _worker.js が /api/* を処理し、それ以外を env.ASSETS へ委譲する。
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# D1 バインディング（進捗保存用）。
 [[d1_databases]]
 binding = "DB"
 database_name = "biology-basics-quiz-db"
