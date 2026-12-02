@@ -1,13 +1,6 @@
 name = "biology-basics-quiz"
-main = "worker/_worker.js"
 compatibility_date = "2025-01-15"
-
-# 静的アセット（public/）を ASSETS バインディングで配信する。
-# _worker.js が /api/* を処理し、それ以外を env.ASSETS へ委譲する。
-[assets]
-directory = "./public"
-binding = "ASSETS"
-run_worker_first = true
+pages_build_output_dir = "public"
 
 # D1 バインディング（進捗保存用）。
 [[d1_databases]]
