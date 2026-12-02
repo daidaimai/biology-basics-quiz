@@ -8,5 +8,5 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "biology-basics-quiz-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "3790330b-6300-4caf-816e-6b2868d312c2"
 migrations_dir = "migrations"
